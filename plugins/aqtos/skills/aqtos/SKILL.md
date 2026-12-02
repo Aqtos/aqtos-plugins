@@ -32,8 +32,10 @@ turn "today", "this week" or "next month" into real dates, and to answer "my ...
    - `days` is the working days of the whole absence. For one that crosses the start or end of the period, count
      only its working days inside the period.
 5. Money: `amount` and similar fields are in the record's own `currency`. Fields ending in `InDefaultCurrency`
-   are converted to the workspace's default currency, given as `defaultCurrency` on the same record. Always show
-   each amount with its own currency, e.g. "419.65 EUR (25,806.38 MKD)", and add up totals only in one currency.
+   are converted to the workspace's default currency, given as `defaultCurrency` on the same record; so is an HR
+   monthly summary's `totalSalary`. A salary is in `salaryCurrency` (on a contract, `currency`). Always show each
+   amount or salary with its own currency, e.g. "419.65 EUR (25,806.38 MKD)" or "60,000 MKD gross", and add up
+   totals only in one currency.
 6. To read a file attached to a record (an expense's invoice, a task's attachment), call `list_attachments` with
    the record's ID, then `read_document` with the document ID and that record ID. PDFs and Office files come back
    as text, images and scanned PDFs as images. When you explain something from a file, quote or cite it rather
